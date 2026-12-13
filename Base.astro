@@ -1,0 +1,134 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import '../styles/layout.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const siteName = 'cjw-wjc-qwq 的个人网站';
+const pageTitle = title ? `${title} - ${siteName}` : `${siteName} · 博客 / 代码模板 / 题目解析`;
+const pageDesc =
+  description ??
+  '三人共同整理的博客、算法代码模板和题目解析。';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <script is:inline>
+      // 提前套用「设置」页保存的偏好，避免刷新闪烁
+      (function () {
+        var html = document.documentElement;
+        var DARK = ['dark', 'black', 'midnight', 'ink', 'night'];
+        var p = {};
+        try {
+          p = JSON.parse(localStorage.getItem('prefs') || '{}') || {};
+          if (!p.theme) {
+            p.theme =
+              localStorage.getItem('bg') ||
+              localStorage.getItem('theme') ||
+              (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'snow');
+          }
+          if (!p.accent) p.accent = localStorage.getItem('accent') || 'blue';
+          if (!p.font) p.font = 'md';
+          if (!p.width) p.width = 'normal';
+          if (!p.bg) p.bg = 'solid';
+          if (!p.wallpaper) p.wallpaper = 'sunset';
+          if (!p.wq) p.wq = 'hd';
+          if (!p.sidebar) p.sidebar = 'open';
+          if (typeof p.scrim !== 'number') p.scrim = 0.45;
+        } catch (e) {
+          p = {
+            theme: 'snow',
+            accent: 'blue',
+            font: 'md',
+            width: 'normal',
+            bg: 'solid',
+            wallpaper: 'sunset',
+            wq: 'hd',
+            sidebar: 'open',
+            scrim: 0.45,
+          };
+        }
+        html.setAttribute('data-theme', p.theme);
+        html.setAttribute('data-accent', p.accent);
+        html.setAttribute('data-font', p.font);
+        html.setAttribute('data-width', p.width);
+        html.setAttribute('data-bg', p.bg);
+        html.setAttribute('data-wallpaper', p.wallpaper);
+        html.setAttribute('data-wq', p.wq);
+        html.setAttribute('data-sidebar', p.sidebar);
+        html.setAttribute('data-dark', DARK.indexOf(p.theme) >= 0 ? '1' : '0');
+        html.style.setProperty('--scrim-a', String(p.scrim));
+      })();
+    </script>
+  </head>
+  <body>
+    <Header />
+    <div class="app">
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <script>
+      // 侧边栏收起 / 展开（状态记住，下次打开保持）
+      const toggleSidebar = () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-sidebar') === 'closed' ? 'open' : 'closed';
+        root.setAttribute('data-sidebar', next);
+        try {
+          const p = JSON.parse(localStorage.getItem('prefs') || '{}') || {};
+          p.sidebar = next;
+          localStorage.setItem('prefs', JSON.stringify(p));
+        } catch (e) {
+          /* ignore */
+        }
+        document.dispatchEvent(new CustomEvent('prefs-change'));
+      };
+      document.querySelectorAll('.sidebar-toggle').forEach((b) => b.addEventListener('click', toggleSidebar));
+
+      // 窄屏抽屉菜单
+      const sidebar = document.getElementById('sidebar');
+      const menuBtn = document.getElementById('menu-btn');
+      const closeNav = () => {
+        sidebar?.classList.remove('open');
+        menuBtn?.setAttribute('aria-expanded','false');
+      };
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && sidebar?.classList.contains('open')) {
+          closeNav();
+          menuBtn?.focus();
+        }
+      });
+
+      menuBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menuBtn.setAttribute('aria-expanded',String(sidebar?.classList.toggle('open')));
+      });
+
+      sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeNav));
+
+      document.addEventListener('click', (e) => {
+        if (!sidebar?.classList.contains('open')) return;
+        const target = e.target as HTMLElement;
+        if (!target.closest('.sidebar') && !target.closest('#menu-btn')) closeNav();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+
+const blogFm = `---
+title: 文章标题
+description: 一句话简介（会显示在列表上）
+date: 2025-06-01
+author: CJW            # CJW / WJC / QWQ
+tags: [算法, 学习笔记]
+---
+
+正文从这里开始，用 Markdown 书写……
+`;
+
+const tplFm = `---
+title: 快速幂
+description: 计算 a^b mod p，附乘法逆元
+category: 数论          # 填小类名即可，会自动归入「数学」大类；也可写「图论 / 网络流」
+tags: [数论, 逆元]
+author: CJW
+date: 2025-06-01
+---
+
+## 代码
+
+\`\`\`cpp
+...
+\`\`\`
+`;
+
+const probFm = `---
+title: A+B Problem
+platform: 洛谷          # 自由填写，例如 洛谷 / Codeforces / CCF CSP / AcWing / 牛客
+problemId: P1001
+problemUrl: https://www.luogu.com.cn/problem/P1001
+difficulty: 入门        # 自由填写，例如 入门 / 普及+ / 提高+ / Div.2 C / 省一
+tags: [模拟]
+author: CJW
+date: 2025-06-01
+---
+
+## 题意简述
+...
+`;
+
+const noteFm = `---
+title: 笔记标题
+date: 2025-06-01
+author: CJW
+---
+
+内部笔记正文，只有登录后才能看到。
+`;
+---
+
+<Base title="发布指南" description="如何给本站添加博客、代码模板、题目解析和内部笔记">
+  <div class="container">
+    <header class="page-head">
+      <h1>发布指南</h1>
+      <p>选择内容类型，按示例填写标题、日期和正文。</p>
+    </header>
+
+    <article class="article" style="max-width:820px;padding-top:16px">
+      <div class="prose">
+        <h2>一、总体流程</h2>
+        <ol>
+          <li>打开网站仓库（GitHub），进入对应内容目录；</li>
+          <li>新建一个 <code>.md</code> 文件，按下面的格式填写开头信息（frontmatter）；</li>
+          <li>提交文件，等待网站更新。</li>
+          <li>也可以在本地用编辑器写完再推送，效果一样。</li>
+        </ol>
+        <div class="notice">
+          内容目录：<code>src/content/blog/</code>（博客）、<code>src/content/templates/</code>（代码模板）、
+          <code>src/content/problems/</code>（题目解析）、<code>src/content/private/</code>（内部区笔记）。
+        </div>
+
+        <h2>二、博客文章</h2>
+        <p>文件名随意（建议英文小写，如 <code>my-first-post.md</code>），开头必须包含以下信息：</p>
+        <pre><code>{blogFm}</code></pre>
+        <p>正文用标准 Markdown：<code>## 二级标题</code>、<code>**加粗**</code>、<code>`行内代码`</code>、代码块用三个反引号 + 语言名（如 <code>cpp</code>）。</p>
+
+        <h2>三、代码模板</h2>
+        <p>放在 <code>src/content/templates/</code>，开头信息：</p>
+        <pre><code>{tplFm}</code></pre>
+        <p><code>category</code> 采用<strong>两级分类</strong>（参照 OI Wiki 的专题划分）：填<strong>小类名</strong>（如 <code>线段树</code>）会自动归入对应大类，也可以写成 <code>大类 / 小类</code>（如 <code>图论 / 网络流</code>）。完整分类清单见 <a href="/templates/">代码模板</a>页顶部的「分类总览」；清单里没有的名字也能正常使用，不会报错。</p>
+        <p>新建模板最省事的做法：复制 <code>src/content/templates/空白模板</code>，改名为英文 <code>.md</code>，填好 <code>title</code>、<code>description</code>、<code>category</code> 即可（该文件里已附完整小类清单）。<strong>想新增分类</strong>就编辑 <code>src/data/taxonomy.ts</code>（分类表只在这一个文件里），在对应大类下加一个名字；不改代码、直接写新名字也行，它会作为一个新大类出现。</p>
+
+        <h2>四、题目解析</h2>
+        <p>放在 <code>src/content/problems/</code>，开头信息：</p>
+        <pre><code>{probFm}</code></pre>
+        <p><code>platform</code>（平台）和 <code>difficulty</code>（难度）都<strong>可以自由填写</strong>：<code>CCF CSP</code>、<code>AcWing</code>、<code>牛客</code>、<code>提高+/省选−</code>、<code>Div.2 C</code>、<code>中</code> 都行，题目列表页的筛选按钮会自动按你实际填过的值生成。</p>
+
+        <h2>五、内部区笔记</h2>
+        <p>放在 <code>src/content/private/</code>，只有登录后才能访问：</p>
+        <pre><code>{noteFm}</code></pre>
+        <p>注意：除了 <code>private/</code> 目录，其它目录下的内容都是<b>公开可见</b>的，不要放密码、账号等敏感信息。</p>
+
+        
+      </div>
+    </article>
+  </div>
+</Base>

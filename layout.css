@@ -1,0 +1,111 @@
+html[data-font='sm'] {
+  --fs: 0.92;
+}
+html[data-font='md'] {
+  --fs: 1;
+}
+html[data-font='lg'] {
+  --fs: 1.1;
+}
+html[data-font='xl'] {
+  --fs: 1.22;
+}
+html[data-theme='snow'] {
+  color-scheme: light;
+  --bg: #ffffff; --text: #202427; --text-2: #5b6577; --text-3: #58636e;
+  --scrim-rgb: 250 252 255; --code-bg: rgba(241, 243, 249, 0.72);
+}
+html[data-theme='paper'] {
+  color-scheme: light;
+  --bg: #fbfaf6; --text: #2b2a26; --text-2: #5f5c53; --text-3: #8d8a80;
+  --scrim-rgb: 251 250 246; --code-bg: rgba(246, 244, 236, 0.76);
+}
+html[data-theme='cream'] {
+  color-scheme: light;
+  --bg: #f7f1e3; --text: #3a3226; --text-2: #6c6252; --text-3: #978c78;
+  --scrim-rgb: 247 241 227; --code-bg: rgba(246, 238, 222, 0.78);
+}
+html[data-theme='sand'] {
+  color-scheme: light;
+  --bg: #f3ece2; --text: #3a3128; --text-2: #6d6155; --text-3: #9a8d7d;
+  --scrim-rgb: 243 236 226; --code-bg: rgba(240, 231, 218, 0.78);
+}
+html[data-theme='rose'] {
+  color-scheme: light;
+  --bg: #fbeef1; --text: #3d2730; --text-2: #74545f; --text-3: #a1848e;
+  --scrim-rgb: 250 235 240; --code-bg: rgba(250, 235, 240, 0.78);
+}
+html[data-theme='violet'] {
+  color-scheme: light;
+  --bg: #f2ecfa; --text: #2b2340; --text-2: #584c73; --text-3: #8a7ea6;
+  --scrim-rgb: 240 232 255; --code-bg: rgba(238, 230, 253, 0.78);
+}
+html[data-theme='blue'] {
+  color-scheme: light;
+  --bg: #eaf1fb; --text: #1e2a3d; --text-2: #4a5a75; --text-3: #7b8aa3;
+  --scrim-rgb: 228 240 255; --code-bg: rgba(226, 238, 253, 0.78);
+}
+html[data-theme='sky'] {
+  color-scheme: light;
+  --bg: #eaf6fa; --text: #1f3440; --text-2: #4a6675; --text-3: #7b95a3;
+  --scrim-rgb: 228 244 250; --code-bg: rgba(226, 242, 248, 0.78);
+}
+html[data-theme='mint'] {
+  color-scheme: light;
+  --bg: #eaf7f2; --text: #1f3730; --text-2: #4a6a60; --text-3: #7b9a90;
+  --scrim-rgb: 228 246 238; --code-bg: rgba(226, 244, 236, 0.78);
+}
+html[data-theme='green'] {
+  color-scheme: light;
+  --bg: #eaf5ec; --text: #22332a; --text-2: #4f6a58; --text-3: #7e9686;
+  --scrim-rgb: 230 246 234; --code-bg: rgba(228, 244, 232, 0.78);
+}
+html[data-theme='slate'] {
+  color-scheme: light;
+  --bg: #eef1f5; --text: #242a34; --text-2: #55606f; --text-3: #8590a0;
+  --scrim-rgb: 236 241 247; --code-bg: rgba(232, 237, 244, 0.78);
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1219; --text: #e8edf6; --text-2: #98a3b8; --text-3: #6b7689;
+  --scrim-rgb: 6 9 15; --code-bg: rgba(12, 16, 24, 0.85);
+}
+html[data-theme='midnight'] {
+  color-scheme: dark;
+  --bg: #0b1220; --text: #e6ecf7; --text-2: #93a1ba; --text-3: #66748c;
+  --scrim-rgb: 4 8 18; --code-bg: rgba(10, 16, 28, 0.88);
+}
+html[data-theme='ink'] {
+  color-scheme: dark;
+  --bg: #0b1a14; --text: #e4f1ea; --text-2: #93b3a4; --text-3: #67816f;
+  --scrim-rgb: 3 12 8; --code-bg: rgba(9, 22, 16, 0.88);
+}
+html[data-theme='night'] {
+  color-scheme: dark;
+  --bg: #140f22; --text: #ebe6f7; --text-2: #a99cc4; --text-3: #7d719b;
+  --scrim-rgb: 10 6 20; --code-bg: rgba(18, 12, 32, 0.88);
+}
+html[data-theme='black'] {
+  color-scheme: dark;
+  --bg: #000000; --text: #eaeaee; --text-2: #9b9ba6; --text-3: #6d6d78;
+  --scrim-rgb: 0 0 0; --code-bg: rgba(14, 14, 17, 0.92);
+}
+html[data-accent='blue'] { --accent-base: #23609a; }
+html[data-accent='indigo'] { --accent-base: #4f46e5; }
+html[data-accent='violet'] { --accent-base: #7c3aed; }
+html[data-accent='purple'] { --accent-base: #9333ea; }
+html[data-accent='pink'] { --accent-base: #db2777; }
+html[data-accent='rose'] { --accent-base: #e11d48; }
+html[data-accent='red'] { --accent-base: #dc2626; }
+html[data-accent='orange'] { --accent-base: #ea580c; }
+html[data-accent='amber'] { --accent-base: #d97706; }
+html[data-accent='lime'] { --accent-base: #65a30d; }
+html[data-accent='green'] { --accent-base: #16a34a; }
+html[data-accent='emerald'] { --accent-base: #059669; }
+html[data-accent='teal'] { --accent-base: #0d9488; }
+html[data-accent='cyan'] { --accent-base: #0891b2; }
+html[data-accent='sky'] { --accent-base: #0284c7; }
+html[data-accent='slate'] { --accent-base: #475569; }
+html[data-accent='rainbow'] {
+  --accent-base: #e0357f;
+}

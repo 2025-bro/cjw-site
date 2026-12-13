@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import avatarCjw from '../images/example_image1.png';
+import avatarDxy from '../images/example_image2.png';
+import avatarSjh from '../images/example_image_3.png';
+---
+
+<Base title="关于我们" description="关于 cjw-wjc-qwq 代码小站与三位成员">
+  <div class="container">
+    <header class="page-head">
+      <h1>关于我们</h1>
+      <p>我们在这里分享学习笔记、算法模板和解题思路。</p>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <img class="avatar" src={avatarCjw.src} alt="CJW 头像" />
+        <h3>CJW</h3>
+        <p>田径队队长</p>
+      </div>
+      <div class="about-card">
+        <img class="avatar" src={avatarDxy.src} alt="DXY 头像" />
+        <h3>DXY</h3>
+        <p>八条</p>
+      </div>
+      <div class="about-card">
+        <img class="avatar" src={avatarSjh.src} alt="SJH 头像" />
+        <h3>SJH</h3>
+        <p>韩国人</p>
+      </div>
+    </div>
+
+    
+  </div>
+</Base>

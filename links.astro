@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const notes = await getCollection('notes');
+const entry = notes.find((n) => n.id === 'links');
+
+interface LinkItem {
+  title: string;
+  url: string;
+  host: string;
+  note: string;
+  hue: number;
+}
+interface Group {
+  name: string;
+  links: LinkItem[];
+  texts: string[];
+}
+
+/** 支持 `- [标题](网址) 备注` 和 `- 网址 备注` 两种写法 */
+const LINK_RE =
+  /^[-*]\s+(?:\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/\S+))\s*(?:[-—–:：]\s*)?(.*)$/;
+
+function parseLinks(body: string): Group[] {
+  const groups: Group[] = [];
+  if (!body) return groups;
+  let current: Group | null = null;
+  const ensure = (): Group => {
+    if (!current) {
+      current = { name: '未分组', links: [], texts: [] };
+      groups.push(current);
+    }
+    return current;
+  };
+
+  for (const raw of body.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('# ')) continue; // 一级标题已经显示在页面顶部
+    const head = line.match(/^#{2,4}\s+(.+)$/);
+    if (head) {
+      current = { name: head[1].trim(), links: [], texts: [] };
+      groups.push(current);
+      continue;
+    }
+    const m = line.match(LINK_RE);
+    if (m) {
+      const url = (m[2] ?? m[3] ?? '').trim();
+      const title = (m[1] ?? url).trim();
+      let host = '';
+      try {
+        host = new URL(url).hostname.replace(/^www\./, '');
+      } catch {
+        host = url;
+      }
+      const hue = [...(host || title)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+      ensure().links.push({ title, url, host, note: (m[4] ?? '').trim(), hue });
+      continue;
+    }
+    ensure().texts.push(line.replace(/^[-*]\s+/, ''));
+  }
+  return groups.filter((g) => g.links.length || g.texts.length);
+}
+
+const groups = parseLinks(entry?.body ?? '');
+const total = groups.reduce((n, g) => n + g.links.length, 0);
+---
+
+<Base title="链接墙" description="内部常用链接，需登录查看">
+  <div class="container">
+    <header class="page-head">
+      <h1>{entry?.data.title ?? '链接墙'}</h1>
+      <p>
+        共 <strong>{total}</strong> 个链接。
+      </p>
+    </header>
+
+    {
+      entry ? (
+        <>
+          <div class="search-box" style="max-width:none;margin:0 0 20px">
+            <span class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input type="text" id="link-search" placeholder="搜索标题 / 网址 / 备注…" />
+          </div>
+
+          <div id="link-groups">
+            {groups.map((g) => (
+              <section class="lk-group" data-group>
+                {g.links.length > 0 && (
+                  <h2>
+                    {g.name}
+                    <span class="lk-count">{g.links.length}</span>
+                  </h2>
+                )}
+                {g.texts.map((t) => (
+                  <p class="lk-text">{t}</p>
+                ))}
+                <div class="lk-list">
+                  {g.links.map((l) => (
+                    <a
+                      class="lk"
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-key={`${l.title} ${l.url} ${l.note} ${l.host}`.toLowerCase()}
+                    >
+                      
+                      <span class="lk-body">
+                        <span class="lk-title">{l.title}</span>
+                        {l.note && <span class="lk-note">{l.note}</span>}
+                        <span class="lk-host">{l.host}</span>
+                      </span>
+                      <span class="lk-go" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+
+          <div class="empty" id="link-empty" style="display:none">
+            没有匹配的链接
+          </div>
+
+          
+        </>
+      ) : (
+        <div class="notice">
+          暂无链接</div>
+      )
+    }
+  </div>
+</Base>
+
+
+
+<script>
+  const input = document.getElementById('link-search') as HTMLInputElement | null;
+  const cards = Array.from(document.querySelectorAll('.lk')) as HTMLElement[];
+  const sections = Array.from(document.querySelectorAll('[data-group]')) as HTMLElement[];
+  const empty = document.getElementById('link-empty');
+
+  function apply() {
+    const kw = (input?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((card) => {
+      const hit = !kw || (card.dataset.key ?? '').includes(kw);
+      card.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    sections.forEach((sec) => {
+      const any = Array.from(sec.querySelectorAll('.lk')).some((c) => (c as HTMLElement).style.display !== 'none');
+      sec.style.display = any ? '' : 'none';
+    });
+    if (empty) empty.style.display = shown ? 'none' : '';
+  }
+
+  input?.addEventListener('input', apply);
+</script>
