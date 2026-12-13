@@ -14,15 +14,11 @@ const hasLinks = (await getCollection('notes')).some((n) => n.id === 'links');
 <Base title="内部区" description="三人内部资料，需登录查看">
   <div class="container">
     <header class="page-head">
-      <h1>🔒 内部区</h1>
-      <p>仅限三位维护者查看的内部资料。内容存在 <code>src/content/private/</code>，推送后自动更新。</p>
+      <h1>内部区</h1>
+      <p>共 {notes.length} 条笔记</p>
     </header>
 
-    <div class="notice">
-      ✅ 已通过验证。当前共 {notes.length} 条内部笔记。写新笔记：在
-      <code>src/content/private/</code> 下新建 <code>.md</code> 文件并提交即可，格式见
-      <a href="/guide/">发布指南</a>。
-    </div>
+
 
     <div class="card-list" style="margin-top:20px">
       {
@@ -30,10 +26,10 @@ const hasLinks = (await getCollection('notes')).some((n) => n.id === 'links');
           <a class="card" href="/private/links/">
             <div class="meta">
               <span class="tag accent">工具</span>
-              <span>内部</span>
+
             </div>
-            <h3>🔗 链接墙</h3>
-            <p>常用链接集中放一页，全部写在一个 links.md 里 →</p>
+            <h3>链接墙</h3>
+
           </a>
         )
       }
@@ -43,10 +39,10 @@ const hasLinks = (await getCollection('notes')).some((n) => n.id === 'links');
             <div class="meta">
               <span>{formatDate(note.data.date)}</span>
               <span>{note.data.author}</span>
-              <span class="tag purple">内部</span>
+
             </div>
             <h3>{note.data.title}</h3>
-            <p>点击阅读 →</p>
+
           </a>
         ))
       }

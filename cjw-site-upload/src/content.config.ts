@@ -25,6 +25,7 @@ const text = (fallback = '') =>
 // 日期：空 / 格式不对 -> 用当天日期，绝不报错
 const dateText = () =>
   z.preprocess((v) => {
+    if (v instanceof Date && !Number.isNaN(v.getTime())) return v;
     const raw = v === null || v === undefined ? '' : String(v).trim();
     if (raw === '') return new Date();
     const d = new Date(raw.replace(/\//g, '-').replace(' ', 'T'));

@@ -14,7 +14,7 @@ const siteName = 'cjw-wjc-qwq 的个人网站';
 const pageTitle = title ? `${title} - ${siteName}` : `${siteName} · 博客 / 代码模板 / 题目解析`;
 const pageDesc =
   description ??
-  '三人共同维护的免费个人网站：技术博客、算法代码模板、题目链接与个人解析，由 Cloudflare Pages 零成本托管。';
+  '三人共同整理的博客、算法代码模板和题目解析。';
 ---
 
 <!doctype html>
@@ -47,7 +47,7 @@ const pageDesc =
           if (!p.accent) p.accent = localStorage.getItem('accent') || 'blue';
           if (!p.font) p.font = 'md';
           if (!p.width) p.width = 'normal';
-          if (!p.bg) p.bg = p.photo === 'off' ? 'solid' : 'wallpaper';
+          if (!p.bg) p.bg = 'solid';
           if (!p.wallpaper) p.wallpaper = 'sunset';
           if (!p.wq) p.wq = 'hd';
           if (!p.sidebar) p.sidebar = 'open';
@@ -58,7 +58,7 @@ const pageDesc =
             accent: 'blue',
             font: 'md',
             width: 'normal',
-            bg: 'wallpaper',
+            bg: 'solid',
             wallpaper: 'sunset',
             wq: 'hd',
             sidebar: 'open',
@@ -106,11 +106,20 @@ const pageDesc =
       // 窄屏抽屉菜单
       const sidebar = document.getElementById('sidebar');
       const menuBtn = document.getElementById('menu-btn');
-      const closeNav = () => sidebar?.classList.remove('open');
+      const closeNav = () => {
+        sidebar?.classList.remove('open');
+        menuBtn?.setAttribute('aria-expanded','false');
+      };
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && sidebar?.classList.contains('open')) {
+          closeNav();
+          menuBtn?.focus();
+        }
+      });
 
       menuBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
-        sidebar?.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded',String(sidebar?.classList.toggle('open')));
       });
 
       sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeNav));

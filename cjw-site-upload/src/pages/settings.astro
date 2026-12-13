@@ -4,27 +4,27 @@ import { WALLPAPER } from '../data/wallpapers';
 
 // 背景主题（与 layout.css 的 html[data-theme='...'] 对应）
 const themes = [
-  { key: 'snow', label: '雪白', dot: 'linear-gradient(135deg,#ffffff,#dde3ee)' },
-  { key: 'paper', label: '纸白', dot: 'linear-gradient(135deg,#fffdf8,#e9e4d6)' },
-  { key: 'cream', label: '米黄', dot: 'linear-gradient(135deg,#fdf6e3,#e6d9bb)' },
-  { key: 'sand', label: '沙棕', dot: 'linear-gradient(135deg,#f6efe4,#ddcdb6)' },
-  { key: 'rose', label: '藕粉', dot: 'linear-gradient(135deg,#fff2f5,#f2ccd8)' },
-  { key: 'violet', label: '淡紫', dot: 'linear-gradient(135deg,#f6f0ff,#d9c9f2)' },
-  { key: 'blue', label: '淡蓝', dot: 'linear-gradient(135deg,#eef5ff,#cbdcf6)' },
-  { key: 'sky', label: '天青', dot: 'linear-gradient(135deg,#eef9fc,#c7e6ef)' },
-  { key: 'mint', label: '薄荷', dot: 'linear-gradient(135deg,#eefaf5,#c8e8db)' },
-  { key: 'green', label: '护眼绿', dot: 'linear-gradient(135deg,#eef9f0,#cbe7d3)' },
-  { key: 'slate', label: '灰蓝', dot: 'linear-gradient(135deg,#f2f5f9,#d3dbe6)' },
-  { key: 'dark', label: '深色', dot: 'linear-gradient(135deg,#3b4457,#141a25)' },
-  { key: 'midnight', label: '午夜蓝', dot: 'linear-gradient(135deg,#24365c,#070d1a)' },
-  { key: 'ink', label: '墨绿', dot: 'linear-gradient(135deg,#1f4436,#06120d)' },
-  { key: 'night', label: '暗紫', dot: 'linear-gradient(135deg,#3d2c66,#100a1c)' },
-  { key: 'black', label: '纯黑', dot: 'linear-gradient(135deg,#2c2c31,#000000)' },
+  { key: 'snow', label: '雪白', dot: '#ffffff' },
+  { key: 'paper', label: '纸白', dot: '#fffdf8' },
+  { key: 'cream', label: '米黄', dot: '#fdf6e3' },
+  { key: 'sand', label: '沙棕', dot: '#f6efe4' },
+  { key: 'rose', label: '藕粉', dot: '#fff2f5' },
+  { key: 'violet', label: '淡紫', dot: '#f6f0ff' },
+  { key: 'blue', label: '淡蓝', dot: '#eef5ff' },
+  { key: 'sky', label: '天青', dot: '#eef9fc' },
+  { key: 'mint', label: '薄荷', dot: '#eefaf5' },
+  { key: 'green', label: '护眼绿', dot: '#eef9f0' },
+  { key: 'slate', label: '灰蓝', dot: '#f2f5f9' },
+  { key: 'dark', label: '深色', dot: '#3b4457' },
+  { key: 'midnight', label: '午夜蓝', dot: '#24365c' },
+  { key: 'ink', label: '墨绿', dot: '#1f4436' },
+  { key: 'night', label: '暗紫', dot: '#3d2c66' },
+  { key: 'black', label: '纯黑', dot: '#2c2c31' },
 ];
 
 // 配色主题（与 layout.css 的 html[data-accent='...'] 对应）
 const accents = [
-  { key: 'blue', label: '蓝紫', a: '#4f6df5', b: '#8a5cf6' },
+  { key: 'blue', label: '蓝紫', a: '#23609a', b: '#8a5cf6' },
   { key: 'indigo', label: '靛蓝', a: '#4f46e5', b: '#4338ca' },
   { key: 'violet', label: '紫罗兰', a: '#7c3aed', b: '#a855f7' },
   { key: 'purple', label: '紫', a: '#9333ea', b: '#c026d3' },
@@ -40,7 +40,7 @@ const accents = [
   { key: 'cyan', label: '青', a: '#0891b2', b: '#06b6d4' },
   { key: 'sky', label: '天蓝', a: '#0284c7', b: '#38bdf8' },
   { key: 'slate', label: '石板灰', a: '#475569', b: '#64748b' },
-  { key: 'rainbow', label: '彩虹', a: '#ff5f6d', b: '#4facfe' },
+  { key: 'rainbow', label: '莓红', a: '#e0357f', b: '#4facfe' },
 ];
 
 const fonts = [
@@ -60,16 +60,16 @@ const widths = [
 <Base title="设置" description="站点外观、背景与阅读偏好设置">
   <div class="container">
     <header class="page-head">
-      <h1>⚙️ 设置</h1>
-      <p>外观、背景、配色、阅读偏好都在这里调整，改完立即生效，并保存在本机浏览器里。</p>
+      <h1>设置</h1>
+      <p>更改立即生效，并保存在当前浏览器。</p>
     </header>
 
     <div class="settings">
       <nav class="set-nav">
-        <a href="#appearance" class="on">🎨 外观</a>
-        <a href="#background">🖼️ 背景</a>
-        <a href="#reading">📖 阅读</a>
-        <a href="#reset">♻️ 重置</a>
+        <a href="#appearance" class="on">外观</a>
+        <a href="#background">背景</a>
+        <a href="#reading">阅读</a>
+        <a href="#reset">重置</a>
       </nav>
 
       <div class="set-body">
@@ -96,7 +96,7 @@ const widths = [
           <div class="set-row col">
             <div class="set-label">
               <strong>配色</strong>
-              <span>链接、徽章、当前页高亮的颜色，共 {accents.length} 种</span>
+              <span>链接和选中项的颜色，共 {accents.length} 种</span>
             </div>
             <div class="swatch-grid" id="accent-grid">
               {
@@ -104,7 +104,7 @@ const widths = [
                   <button class="swatch" data-accent={a.key} title={a.label}>
                     <span
                       class="swatch-dot"
-                      style={`--dot:${a.key === 'rainbow' ? 'conic-gradient(from 0deg,#ff5f6d,#ffc371,#7ee8a2,#4facfe,#b06ab3,#ff5f6d)' : `linear-gradient(135deg,${a.a},${a.b})`}`}
+                      style={'--dot:' + a.a}
                     />
                     <span class="swatch-name">{a.label}</span>
                   </button>
@@ -128,7 +128,7 @@ const widths = [
           <div class="set-row">
             <div class="set-label">
               <strong>侧边栏</strong>
-              <span>收起后不再遮挡壁纸，左上角会出现一个展开按钮</span>
+              <span>收起后可从左上角重新展开</span>
             </div>
             <div class="seg" id="sidebar-seg">
               <button data-sidebar="open">展开</button>
@@ -139,7 +139,7 @@ const widths = [
           <div class="set-row">
             <div class="set-label">
               <strong>背景类型</strong>
-              <span>壁纸为「湖畔小镇 · 蓝天白云」；纯色最省流量</span>
+              <span>可选择纯色背景或湖畔壁纸</span>
             </div>
             <div class="seg" id="bg-seg">
               <button data-bg="wallpaper">壁纸</button>
@@ -150,10 +150,7 @@ const widths = [
           <div class="set-row col">
             <div class="set-label">
               <strong>当前壁纸</strong>
-              <span>
-                public/images/wallpaper.jpg（1672×940，约 494KB，cover 铺满不变形）。
-                想换图直接替换这个文件即可，文件名保持不变。
-              </span>
+
             </div>
             <div class="wallpaper-preview" style={`background-image:url('${WALLPAPER}')`} />
           </div>
@@ -176,7 +173,7 @@ const widths = [
           <div class="set-row">
             <div class="set-label">
               <strong>正文字号</strong>
-              <span>影响正文、卡片和导航的文字大小</span>
+              <span>影响正文、列表和导航的文字大小</span>
             </div>
             <div class="seg" id="font-seg">
               {fonts.map((f) => <button data-font={f.key}>{f.label}</button>)}
@@ -212,24 +209,13 @@ const widths = [
 <style>
   .settings {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 125px minmax(0, 1fr);
     gap: 22px;
     align-items: start;
     margin-top: 22px;
   }
 
-  .set-nav {
-    position: sticky;
-    top: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 16px 14px;
-    background: color-mix(in srgb, var(--glass-strong) 92%, var(--bg));
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-  }
+  .set-nav {display:flex; flex-direction:column}
   .set-nav a {
     padding: 10px 14px;
     border-radius: 10px;
@@ -254,13 +240,7 @@ const widths = [
     min-width: 0;
   }
 
-  .set-card {
-    padding: 22px 26px 8px;
-    background: color-mix(in srgb, var(--glass-strong) 94%, var(--bg));
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-  }
+  .set-card {scroll-margin-top:70px}
   .set-card h2 {
     margin: 0 0 6px;
     font-size: 18px;
@@ -306,31 +286,31 @@ const widths = [
     align-items: center;
     gap: 7px;
     padding: 12px 8px;
-    border-radius: 13px;
-    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-2);
     font-size: 12.5px;
     cursor: pointer;
     font-family: inherit;
-    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+
   }
   .swatch:hover {
-    transform: translateY(-2px);
+
     border-color: var(--accent);
   }
   .swatch.on {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-soft);
+
     color: var(--accent);
     font-weight: 600;
   }
   .swatch-dot {
-    width: 34px;
-    height: 34px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
-    background: var(--dot);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(20, 30, 60, 0.16);
+    background: var(--dot); border:1px solid var(--border);
+
   }
 
   /* 当前壁纸预览 */
@@ -341,47 +321,7 @@ const widths = [
     border-radius: 12px;
     background-size: cover;
     background-position: center;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 2px 8px rgba(20, 30, 60, 0.18);
-  }
 
-  /* 壁纸缩略图（合集模式遗留样式，保留兼容） */
-  .wp-thumb {
-    width: 78px;
-    height: 44px;
-    border-radius: 8px;
-    background-image: url('/images/wallpapers.jpg');
-    background-repeat: no-repeat;
-    background-size: var(--size, 200% 200%);
-    background-position: var(--pos, 0% 0%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(20, 30, 60, 0.16);
-  }
-
-  /* 开关 */
-  .switch {
-    width: 52px;
-    height: 29px;
-    flex: 0 0 auto;
-    padding: 3px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    cursor: pointer;
-    transition: background 0.16s ease;
-  }
-  .switch span {
-    display: block;
-    width: 21px;
-    height: 21px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 3px rgba(20, 30, 60, 0.3);
-    transition: transform 0.16s ease;
-  }
-  .switch.on {
-    background: var(--accent);
-  }
-  .switch.on span {
-    transform: translateX(23px);
   }
 
   /* 滑块 */
@@ -453,25 +393,7 @@ const widths = [
     .settings {
       grid-template-columns: 1fr;
     }
-    .set-nav {
-      position: static;
-      flex-direction: row;
-      flex-wrap: wrap;
-    }
-    .set-card {
-      padding: 18px 16px 4px;
-    }
-    .set-row {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .swatch-grid {
-      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-      width: 100%;
-    }
-    .slider-wrap input[type='range'] {
-      width: 150px;
-    }
+    .set-nav {flex-direction:row; flex-wrap:wrap}
   }
 </style>
 
@@ -482,7 +404,7 @@ const widths = [
     accent: 'blue',
     font: 'md',
     width: 'normal',
-    bg: 'wallpaper',
+    bg: 'solid',
     wallpaper: 'sunset',
     wq: 'hd',
     sidebar: 'open',
@@ -513,7 +435,7 @@ const widths = [
       if (!p.theme) p.theme = localStorage.getItem('bg') || localStorage.getItem('theme') || systemTheme();
       if (!p.accent) p.accent = localStorage.getItem('accent') || 'blue';
       // 兼容早期版本的「关闭背景照片」设置
-      if (!p.bg) p.bg = (p as { photo?: string }).photo === 'off' ? 'solid' : 'wallpaper';
+      if (!p.bg) p.bg = 'solid';
       if (!p.wallpaper) p.wallpaper = 'sunset';
       if (!p.wq) p.wq = 'hd';
       if (!p.sidebar) p.sidebar = 'open';

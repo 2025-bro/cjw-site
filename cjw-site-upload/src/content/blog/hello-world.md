@@ -1,9 +1,9 @@
 ---
 title: 网站上线：零成本搭建我们的三人小站
-description: 记录如何用 Astro + Cloudflare Pages 免费搭建 cjw-wjc-qwq.top，不买服务器、不用备案。
+description: 记录三个人如何搭建网站、整理内容和发布文章。
 date: 2026-10-01
 author: CJW
-tags: [建站, Cloudflare, Astro]
+tags: [建站, 写作]
 ---
 
 ## 为什么做这个小站
