@@ -123,3 +123,34 @@ export const TAXONOMY: Record<string, string[]> = {
 
 /** 分类都解析不出来时用的兜底大类名 */
 export const FALLBACK_MAJOR = '未分类';
+
+/**
+ * 分类规则说明（分类表本身在 src/data/taxonomy.ts，要新增分类改那个文件）
+ * category 三种写法：
+ *   1) 小类名，例如 category: 线段树            —— 自动归到「数据结构」大类下
+ *   2) 大类名，例如 category: 图论              —— 只归到大类
+ *   3) 显式层级，例如 category: 图论 / 网络流    —— 同时指定大类和小类
+ * 表里没有的名字不会报错，会作为新的大类出现。
+ */
+
+/** 把模板的 category 解析成「大类 + 小类」 */
+export function classify(raw: string): { major: string; minor: string } {
+  const cat = (raw ?? '').trim();
+  if (!cat) return { major: FALLBACK_MAJOR, minor: '' };
+
+  // 显式层级写法：大类 / 小类（也兼容 > · | 分隔）
+  const parts = cat
+    .split(/\s*[/>·|]\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parts.length >= 2) return { major: parts[0], minor: parts.slice(1).join(' · ') };
+
+  // 命中分类表
+  for (const [major, minors] of Object.entries(TAXONOMY)) {
+    if (minors.includes(cat)) return { major, minor: cat };
+    if (major === cat) return { major, minor: '' };
+  }
+
+  // 分类表之外的自定义名字：自己成为一个大类
+  return { major: cat, minor: '' };
+}

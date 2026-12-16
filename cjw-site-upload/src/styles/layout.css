@@ -12,7 +12,7 @@ html[data-font='xl'] {
 }
 html[data-theme='snow'] {
   color-scheme: light;
-  --bg: #ffffff; --text: #202427; --text-2: #5b6577; --text-3: #58636e;
+  --bg: #ffffff; --text: #1b2928; --text-2: #586766; --text-3: #58636e;
   --scrim-rgb: 250 252 255; --code-bg: rgba(241, 243, 249, 0.72);
 }
 html[data-theme='paper'] {
@@ -102,7 +102,7 @@ html[data-accent='amber'] { --accent-base: #d97706; }
 html[data-accent='lime'] { --accent-base: #65a30d; }
 html[data-accent='green'] { --accent-base: #16a34a; }
 html[data-accent='emerald'] { --accent-base: #059669; }
-html[data-accent='teal'] { --accent-base: #0d9488; }
+html[data-accent='teal'] { --accent-base: #108473; }
 html[data-accent='cyan'] { --accent-base: #0891b2; }
 html[data-accent='sky'] { --accent-base: #0284c7; }
 html[data-accent='slate'] { --accent-base: #475569; }

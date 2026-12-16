@@ -2,39 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { formatDate } from '../../lib/format';
-import { TAXONOMY, FALLBACK_MAJOR } from '../../data/taxonomy';
+import { TAXONOMY, FALLBACK_MAJOR, classify } from '../../data/taxonomy';
 import { MAJOR_INTRO } from '../../data/major-intro';
-
-/**
- * 分类规则说明（分类表本身在 src/data/taxonomy.ts，要新增分类改那个文件）
- * category 三种写法：
- *   1) 小类名，例如 category: 线段树            —— 自动归到「数据结构」大类下
- *   2) 大类名，例如 category: 图论              —— 只归到大类
- *   3) 显式层级，例如 category: 图论 / 网络流    —— 同时指定大类和小类
- * 表里没有的名字不会报错，会作为新的大类出现。
- */
-
-/** 把模板的 category 解析成「大类 + 小类」 */
-function classify(raw: string): { major: string; minor: string } {
-  const cat = (raw ?? '').trim();
-  if (!cat) return { major: FALLBACK_MAJOR, minor: '' };
-
-  // 显式层级写法：大类 / 小类（也兼容 > · | 分隔）
-  const parts = cat
-    .split(/\s*[/>·|]\s*/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  if (parts.length >= 2) return { major: parts[0], minor: parts.slice(1).join(' · ') };
-
-  // 命中分类表
-  for (const [major, minors] of Object.entries(TAXONOMY)) {
-    if (minors.includes(cat)) return { major, minor: cat };
-    if (major === cat) return { major, minor: '' };
-  }
-
-  // 分类表之外的自定义名字：自己成为一个大类
-  return { major: cat, minor: '' };
-}
 
 const templates = await getCollection('templates');
 const items = templates.map((entry) => {
@@ -61,23 +30,18 @@ const groups = [...new Set(items.map((i) => i.major))]
       ),
   }));
 
-const minorTotal = Object.values(TAXONOMY).reduce((n, list) => n + list.length, 0);
 ---
 
 <Base title="代码模板" description="参照 OI Wiki 专题结构整理的两级分类算法代码模板">
   <div class="container">
     <header class="page-head">
       <h1>代码模板</h1>
-      <p>
-        按 <strong>大类 → 小类</strong> 两级整理，共 {templates.length} 个模板、{groups.length} 个大类。
-        分类参照 <a href="https://oi-wiki.org/" target="_blank" rel="noopener">OI Wiki</a> 的专题划分。
-
-      </p>
+      <p>{groups.length} 个分类，共 {templates.length} 份模板</p>
     </header>
 
     <details class="taxonomy">
       <summary>
-        分类总览（{Object.keys(TAXONOMY).length} 个大类 · {minorTotal} 个小类）
+        分类总览
       </summary>
       <div class="taxonomy-grid">
         {
@@ -253,10 +217,16 @@ const minorTotal = Object.values(TAXONOMY).reduce((n, list) => n + list.length, 
       majorChips.forEach((c) => c.classList.remove('on'));
       chip.classList.add('on');
       curMajor = chip.dataset.major ?? 'all';
+      const url = new URL(location.href);
+      if (curMajor === 'all') url.searchParams.delete('topic');
+      else url.searchParams.set('topic', curMajor);
+      history.replaceState(null, '', url);
       curMinor = 'all';
       renderMinorChips();
       apply();
     });
   });
+  const topic = new URLSearchParams(location.search).get('topic');
+  majorChips.find(c => c.dataset.major === topic)?.click();
   search?.addEventListener('input', apply);
 </script>

@@ -12,16 +12,66 @@ const { title, description } = Astro.props;
 <Base title={title} description={description}>
   <div class="container">
     <article class="article">
-      <slot name="meta" />
       <h1>{title}</h1>
+      <slot name="meta" />
       {
         description && <p class="excerpt">{description}</p>
       }
       <slot name="actions" />
-      <hr />
+      <details class="contents" hidden>
+        <summary>本文目录</summary>
+        <nav aria-label="本文目录"></nav>
+      </details>
       <div class="prose">
         <slot />
       </div>
     </article>
   </div>
 </Base>
+
+<script>
+  const body = document.querySelector<HTMLElement>('.article .prose')!;
+  const headings = body.querySelectorAll<HTMLElement>('h2[id],h3[id]');
+  const contents = document.querySelector<HTMLDetailsElement>('.contents')!;
+  if (headings.length > 1) {
+    const nav = contents.querySelector('nav')!;
+    for (const heading of headings) {
+      const link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(heading.id);
+      link.textContent = heading.textContent;
+      link.className = heading.localName;
+      nav.append(link);
+    }
+    contents.hidden = false;
+  }
+  body.querySelectorAll('pre').forEach(pre => {
+    const code = pre.querySelector('code');
+    if (!code) return;
+    const toolbar = document.createElement('div');
+    toolbar.className = 'code-tools';
+    const label = document.createElement('span');
+    const lang = pre.dataset.language;
+    label.textContent = lang === 'cpp' ? 'C++' : lang || '代码';
+    const copy = document.createElement('button');
+    copy.textContent = '复制代码';
+    copy.setAttribute('aria-live','polite');
+    let timer: number;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        copy.textContent = '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        copy.textContent = '请手动复制';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => copy.textContent = '复制代码', 2000);
+    });
+    toolbar.append(label, copy);
+    pre.before(toolbar);
+  });
+</script>

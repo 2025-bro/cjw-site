@@ -18,7 +18,7 @@ const { Content } = await render(entry);
     <span>作者：{entry.data.author}</span>
     <span>更新于 {formatDate(entry.data.date)}</span>
     {
-      entry.data.tags.map((t) => <span class="tag">{t}</span>)
+      entry.data.tags.filter((t) => t !== entry.data.category).map((t) => <span class="tag">{t}</span>)
     }
   </div>
   <Content />

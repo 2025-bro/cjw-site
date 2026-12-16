@@ -44,7 +44,7 @@ const pageDesc =
               localStorage.getItem('theme') ||
               (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'snow');
           }
-          if (!p.accent) p.accent = localStorage.getItem('accent') || 'blue';
+          if (!p.accent) p.accent = localStorage.getItem('accent') || 'teal';
           if (!p.font) p.font = 'md';
           if (!p.width) p.width = 'normal';
           if (!p.bg) p.bg = 'solid';
@@ -55,7 +55,7 @@ const pageDesc =
         } catch (e) {
           p = {
             theme: 'snow',
-            accent: 'blue',
+            accent: 'teal',
             font: 'md',
             width: 'normal',
             bg: 'solid',
@@ -111,6 +111,14 @@ const pageDesc =
         menuBtn?.setAttribute('aria-expanded','false');
       };
       document.addEventListener('keydown', e => {
+        if (e.key === '/' && !e.ctrlKey && !e.altKey && !e.metaKey && !e.isComposing &&
+            !(e.target as HTMLElement)?.closest('input,textarea,select,[contenteditable]')) {
+          e.preventDefault();
+          closeNav();
+          const field = document.querySelector<HTMLInputElement>('.search-box input');
+          if (field) field.focus();
+          else location.assign('/search/');
+        }
         if (e.key === 'Escape' && sidebar?.classList.contains('open')) {
           closeNav();
           menuBtn?.focus();

@@ -24,7 +24,7 @@ const themes = [
 
 // 配色主题（与 layout.css 的 html[data-accent='...'] 对应）
 const accents = [
-  { key: 'blue', label: '蓝紫', a: '#23609a', b: '#8a5cf6' },
+  { key: 'blue', label: '深蓝', a: '#23609a', b: '#8a5cf6' },
   { key: 'indigo', label: '靛蓝', a: '#4f46e5', b: '#4338ca' },
   { key: 'violet', label: '紫罗兰', a: '#7c3aed', b: '#a855f7' },
   { key: 'purple', label: '紫', a: '#9333ea', b: '#c026d3' },
@@ -36,7 +36,7 @@ const accents = [
   { key: 'lime', label: '青柠', a: '#65a30d', b: '#16a34a' },
   { key: 'green', label: '绿', a: '#16a34a', b: '#84cc16' },
   { key: 'emerald', label: '翡翠', a: '#059669', b: '#10b981' },
-  { key: 'teal', label: '青碧', a: '#0d9488', b: '#14b8a6' },
+  { key: 'teal', label: '青碧', a: '#108473', b: '#14b8a6' },
   { key: 'cyan', label: '青', a: '#0891b2', b: '#06b6d4' },
   { key: 'sky', label: '天蓝', a: '#0284c7', b: '#38bdf8' },
   { key: 'slate', label: '石板灰', a: '#475569', b: '#64748b' },
@@ -401,7 +401,7 @@ const widths = [
   const DARK = ['dark', 'black', 'midnight', 'ink', 'night'];
   const DEFAULTS = {
     theme: 'snow',
-    accent: 'blue',
+    accent: 'teal',
     font: 'md',
     width: 'normal',
     bg: 'solid',
@@ -433,7 +433,7 @@ const widths = [
     try {
       Object.assign(p, JSON.parse(localStorage.getItem('prefs') || '{}') || {});
       if (!p.theme) p.theme = localStorage.getItem('bg') || localStorage.getItem('theme') || systemTheme();
-      if (!p.accent) p.accent = localStorage.getItem('accent') || 'blue';
+      if (!p.accent) p.accent = localStorage.getItem('accent') || 'teal';
       // 兼容早期版本的「关闭背景照片」设置
       if (!p.bg) p.bg = 'solid';
       if (!p.wallpaper) p.wallpaper = 'sunset';

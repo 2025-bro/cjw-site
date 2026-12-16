@@ -2,11 +2,11 @@
 const path = Astro.url.pathname;
 
 const navs = [
+  { href: '/search/', label: '搜索', icon: 'M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M16 15l5 6' },
   { href: '/', label: '首页', icon: 'M3 10l9-7 9 7v11h-7v-7h-4v7H3Z' },
   { href: '/blog/', label: '博客', icon: 'M5 3h10l4 4v14H5Z M9 11h6M9 15h5' },
   { href: '/templates/', label: '代码模板', icon: 'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16' },
   { href: '/problems/', label: '题目解析', icon: 'M5 5h14v16H5Z M9 3h6v4H9Z M9 14l2 2 4-5' },
-  { href: '/search/', label: '搜索', icon: 'M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M16 15l5 6' },
   { href: '/guide/', label: '发布指南', icon: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14' },
   { href: '/about/', label: '关于', icon: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0' },
   { href: '/settings/', label: '设置', icon: 'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0' },
@@ -28,12 +28,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <!-- 移动端顶栏：窄屏才显示 -->
 <div class="mobile-bar">
-  <a class="brand" href="/">
-
-    <span>cjw-wjc-qwq</span>
-  </a>
+  <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H3v14h5M16 5h5v14h-5M15 3 9 21"/></svg>cjw-wjc-qwq</a>
   <div class="bar-actions">
-    <button class="icon-btn" id="menu-btn" title="菜单" aria-label="打开菜单">
+    <button class="icon-btn" id="menu-btn" aria-expanded="false" aria-controls="sidebar" title="菜单" aria-label="打开菜单">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
         <path d="M4 6h16M4 12h16M4 18h16"></path>
       </svg>
@@ -43,13 +40,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <!-- 侧边栏导航 -->
 <aside class="sidebar" id="sidebar">
-  <a class="brand" href="/">
-
-    <span class="brand-text">
-      cjw-wjc-qwq
-
-    </span>
-  </a>
+  <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H3v14h5M16 5h5v14h-5M15 3 9 21"/></svg>cjw-wjc-qwq</a>
 
   <button class="sidebar-toggle in-side" title="收起侧边栏" aria-label="收起侧边栏">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -65,6 +56,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined} class:list={[{ active: isActive(n.href) }]}>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={n.icon}/></svg></span>
           <span>{n.label}</span>
+          {n.href === '/search/' && <kbd>/</kbd>}
         </a>
       ))
     }

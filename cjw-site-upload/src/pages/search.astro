@@ -15,7 +15,7 @@ import Base from '../layouts/Base.astro';
           <circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path>
         </svg>
       </span>
-      <input type="text" id="search-input" placeholder="输入关键词，如：线段树 / 并查集 / 快速幂…" autofocus />
+      <input type="search" aria-label="站内搜索" id="search-input" placeholder="输入关键词，如：线段树 / 并查集 / 快速幂…" autofocus />
     </div>
 
     <div id="results"></div>
@@ -46,13 +46,21 @@ import Base from '../layouts/Base.astro';
       return;
     }
     hint.style.display = 'none';
-    list.slice(0, 30).forEach((item) => {
+    list.forEach((item) => {
       const div = document.createElement('div');
       div.className = 'result-item';
-      div.innerHTML = `
-        <h3><a href="${item.url}">${item.title}</a> <span class="tag accent type">${item.type}</span></h3>
-        <p class="desc">${item.desc}${item.tags.length ? '　·　' + item.tags.join(' / ') : ''}</p>
-      `;
+      const heading = document.createElement('h3');
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.textContent = item.title;
+      const type = document.createElement('span');
+      type.className = 'tag type';
+      type.textContent = item.type;
+      heading.append(link, type);
+      const desc = document.createElement('p');
+      desc.className = 'desc';
+      desc.textContent = [item.desc, ...item.tags].filter(Boolean).join(' · ');
+      div.append(heading, desc);
       results.appendChild(div);
     });
   }

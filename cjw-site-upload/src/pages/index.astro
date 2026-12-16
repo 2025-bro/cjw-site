@@ -9,36 +9,80 @@ const [posts, templates, problems] = await Promise.all([
   getCollection('problems'),
 ]);
 
-const sections = [
-  {name:'博客', path:'blog', items:posts},
-  {name:'题目解析', path:'problems', items:problems},
-  {name:'代码模板', path:'templates', items:templates},
-];
+import { classify } from '../data/taxonomy';
+
+const topics = new Map<string, number>();
+for (const entry of templates) {
+  const { major } = classify(entry.data.category);
+  topics.set(major, (topics.get(major) ?? 0) + 1);
+}
+const icons: Record<string,string> = {
+  图论:'M7 7l9 3M7 17l9-5M5 9v6M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 11a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  数据结构:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+  数学:'M19 6V4H5l8 8-8 8h14v-2',
+  字符串:'M3 7V5h12v2M9 5v14M6 19h6M15 11h7M18.5 11v8',
+  动态规划:'M4 4h16v16H4zM4 12h16M12 4v16',
+  计算几何:'M3 20 12 4l9 16zM12 4v16',
+  基础算法:'M3 6h18M3 12h12M3 18h6',
+};
+function latest<T extends {data:{date:Date}}>(entries:T[], count:number) {
+  return entries.slice().sort((a,b) => +b.data.date - +a.data.date).slice(0,count);
+}
+const arrow = 'M4 12h16m-6-6 6 6-6 6';
 ---
 <Base>
-  <div class="container">
+  <div class="container library">
     <header class="home-head">
       <h1>算法与学习笔记</h1>
       <form class="search-box" role="search" action="/search/">
-        <span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span>
-        <input name="q" type="search" aria-label="站内搜索" placeholder="搜索博客、题解和代码模板" required />
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <input name="q" type="search" aria-label="站内搜索" placeholder="搜索题目、模板、笔记" required />
         <button>搜索</button>
       </form>
     </header>
-    {sections.map(({name,path,items}) => (
-      <section class="recent">
+    <div class="directory">
+      <section class="solutions">
         <div class="section-head">
-          <h2>{name}</h2>
-          <a href={'/'+path+'/'}>查看全部（{items.length}）<svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <h2>最新题解</h2>
+          <a href="/problems/">全部题解 <svg viewBox="0 0 24 24"><path d={arrow}/></svg></a>
         </div>
-        {items.slice().sort((a,b)=>+b.data.date - +a.data.date).slice(0,3).map(({id,data})=>(
-          <a class="row" href={'/'+path+'/'+id+'/'}>
+        {latest(problems,4).map(({id,data})=>(
+          <a class="entry" href={'/problems/'+id+'/'}>
             <strong>{data.title}</strong>
-            <span>{'platform' in data ? data.platform : 'category' in data ? data.category : data.author}</span>
-            <time>{formatDate(data.date)}</time>
+            <time datetime={formatDate(data.date)}>{formatDate(data.date)}</time>
+            <small>{[data.platform === 'atcoder' ? 'AtCoder' : data.platform, data.difficulty, data.tags.slice(0,2).join('、')].filter(Boolean).join('　·　')}</small>
           </a>
         ))}
       </section>
-    ))}
+      <section class="topics">
+        <div class="section-head">
+          <h2>代码模板</h2>
+          <a href="/templates/">全部 {templates.length} 份 <svg viewBox="0 0 24 24"><path d={arrow}/></svg></a>
+        </div>
+        {Array.from(topics).sort((a,b)=>b[1]-a[1]).map(([name,total])=>(
+          <a class="topic" href={'/templates/?topic='+encodeURIComponent(name)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name] ?? 'M3 6h7l2 2h9v12H3Z'}/></svg>
+            {name}<span>{total}</span>
+          </a>
+        ))}
+      </section>
+      <section>
+        <div class="section-head">
+          <h2>博客</h2>
+          <a href="/blog/">全部文章 <svg viewBox="0 0 24 24"><path d={arrow}/></svg></a>
+        </div>
+        {latest(posts,3).map(({id,data})=>(
+          <a class="entry brief" href={'/blog/'+id+'/'}>
+            <strong>{data.title}</strong><time datetime={formatDate(data.date)}>{formatDate(data.date)}</time>
+          </a>
+        ))}
+      </section>
+      <section>
+        <div class="section-head"><h2>新增模板</h2></div>
+        {latest(templates,3).map(({id,data})=>(
+          <a class="topic new-template" href={'/templates/'+id+'/'}>{data.title}</a>
+        ))}
+      </section>
+    </div>
   </div>
 </Base>
