@@ -1,35 +1,109 @@
 ---
 import Base from '../layouts/Base.astro';
-import avatarCjw from '../images/example_image1.png';
-import avatarDxy from '../images/example_image2.png';
-import avatarSjh from '../images/example_image_3.png';
+import cjw from '../images/cjw.jpg';
+import dxy from '../images/example_image2.png';
+import sjh from '../images/example_image_3.png';
+
+const people = [
+  { name: 'CJW', portrait: cjw, bio: '' },
+  { name: 'DXY', portrait: dxy, bio: '' },
+  { name: 'SJH', portrait: sjh, bio: '' },
+];
 ---
 
-<Base title="关于我们" description="关于 cjw-wjc-qwq 代码小站与三位成员">
-  <div class="container">
-    <header class="page-head">
-      <h1>关于我们</h1>
-      <p>我们在这里分享学习笔记、算法模板和解题思路。</p>
-    </header>
-
-    <div class="about-grid">
-      <div class="about-card">
-        <img class="avatar" src={avatarCjw.src} alt="CJW 头像" />
-        <h3>CJW</h3>
-        <p>田径队队长</p>
-      </div>
-      <div class="about-card">
-        <img class="avatar" src={avatarDxy.src} alt="DXY 头像" />
-        <h3>DXY</h3>
-        <p>八条</p>
-      </div>
-      <div class="about-card">
-        <img class="avatar" src={avatarSjh.src} alt="SJH 头像" />
-        <h3>SJH</h3>
-        <p>韩国人</p>
-      </div>
+<Base title="个人介绍" description="CJW、DXY 和 SJH 的个人介绍">
+  <div class="container profiles">
+    <h1>个人介绍</h1>
+    <div class="people">
+      {people.map(({ name, portrait, bio }) => (
+        <section id={name.toLowerCase()} aria-labelledby={name}>
+          <div class="portrait">
+            <img
+              src={portrait.src}
+              width={portrait.width}
+              height={portrait.height}
+              alt={name + ' 的头像'}
+              decoding="sync"
+            />
+          </div>
+          <div>
+            <h2 id={name}>{name}</h2>
+            {bio && <p>{bio}</p>}
+          </div>
+        </section>
+      ))}
     </div>
-
-
   </div>
 </Base>
+
+<style>
+  .profiles {
+    container-type: inline-size;
+    max-width: min(960px, var(--measure));
+    padding-top: clamp(0px, 4vh, 52px);
+  }
+  h1 {
+    text-align: center;
+    letter-spacing: .09em;
+  }
+  .people {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 5cqi;
+    margin-block: clamp(34px, 7vh, 86px);
+  }
+  section { text-align: center; }
+  .portrait {
+    aspect-ratio: 3 / 4;
+    background: var(--sky);
+    overflow: hidden;
+    border-radius: 50% 50% 3px 3px / 37.5% 37.5% 3px 3px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  #cjw img { width: 102%; margin-inline-start: -1%; }
+  #sjh img { width: 110%; margin-inline-start: -5%; }
+  #dxy .portrait { background: #c9dedb; isolation: isolate; }
+  #dxy img {
+    width: 84%;
+    margin-inline: auto;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: contrast(1.2) brightness(1.04);
+    mix-blend-mode: multiply;
+  }
+  h2 {
+    margin-top: 22px;
+    font: 500 clamp(24px, 3.2cqi, 32px)/1.25 Georgia, 'Times New Roman', serif;
+    letter-spacing: .09em;
+  }
+  p {
+    margin: .85em auto 0;
+    max-width: 26em;
+    color: var(--text-2);
+    line-height: 1.85;
+    text-align: start;
+  }
+  @media (max-width: 820px) {
+    .profiles { padding-top: 4px; }
+  }
+  @container (max-width: 580px) {
+    h1 { text-align: left; }
+    .people { grid-template-columns: 1fr; gap: 0; margin-block: 20px 0; }
+    section {
+      display: grid;
+      grid-template-columns: min(40%, 150px) 1fr;
+      gap: 10%;
+      align-items: center;
+      padding-block: 20px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+    h2 { margin-top: 0; font-size: 27px; }
+  }
+</style>

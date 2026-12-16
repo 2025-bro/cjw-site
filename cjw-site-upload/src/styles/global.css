@@ -83,16 +83,16 @@ h3 {font-size:1.07em}
 .search-box input {flex:1;min-width:0;padding:11px 0;outline:none;color:var(--text)}
 .search-box button {color:var(--accent);padding:0 0 0 12px;border-left:1px solid var(--border)}
 .tpl-group,.lk-group {margin-top:35px}
-.section-head,.lk,.about-card {display:flex;align-items:center;gap:20px}
+.section-head,.lk {display:flex;align-items:center;gap:20px}
 .section-head {justify-content:space-between;padding-bottom:12px}
 .section-head a {display:flex;align-items:center;gap:7px;font-size:13px}
 .section-head svg {width:16px}
-.card,.result-item,.lk,.about-card {border-top:1px solid var(--border);padding:14px 0;color:var(--text)}
+.card,.result-item,.lk {border-top:1px solid var(--border);padding:14px 0;color:var(--text)}
 .meta,.group-count,.tag,.lk-host,.lk-count,.search-hint,.empty {color:var(--text-2);font-size:.85em;font-weight:400}
 .card:hover h3,.lk:hover .lk-title,.site-footer a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .card {display:flex;flex-direction:column;gap:5px;padding:20px 0}
 .card h3 {order:-1}
-.card p,.desc,.lk-note,.about-card p {font-size:.94em;color:var(--text-2)}
+.card p,.desc,.lk-note {font-size:.94em;color:var(--text-2)}
 .meta,.filters,.problem-actions {display:flex;flex-wrap:wrap;gap:5px 15px;align-items:center}
 .meta .tag {font-size:inherit}
 .filters {gap:6px;margin-bottom:16px}
@@ -120,7 +120,6 @@ pre {padding:16px;background:var(--surface-2);border-radius:5px;line-height:1.5}
 table {border-collapse:collapse}
 td,th {padding:7px 12px;border:1px solid var(--border)}
 blockquote {margin:1em 0;padding-left:16px;border-left:2px solid var(--border);color:var(--text-2)}
-.avatar {width:56px;height:56px;object-fit:cover;border-radius:50%}
 .lk-body {flex:1;display:grid}
 .login-wrap {max-width:365px;margin:10vh auto;background:var(--bg);padding:16px}
 .login-card form {display:grid;gap:14px;margin-top:24px}
