@@ -1,0 +1,92 @@
+---
+// 在构建时计算地形和路径。边权是相邻采样点的三维直线距离。
+const width = 43;
+const depth = 15;
+const points = Array.from({length:width * depth}, (_, i) => {
+  const x = i % width;
+  const z = Math.floor(i / width);
+  const hill = (cx:number, cz:number, rx:number, rz:number) =>
+    Math.exp(-(((x-cx)/rx)**2 + ((z-cz)/rz)**2));
+  const height = 77*hill(10,6,6,5) + 128*hill(26,4,6,5.5)
+    + 50*hill(35,8,7,5) + 38*hill(21,12,6,3.5);
+  const px = 10 + x*14 + (depth-1-z)*8;
+  const py = 120 + z*5.8 - height;
+  return {x,z,height, xy:Math.round(px)+','+Math.round(py)};
+});
+const start = 11*width + 2;
+const end = 4*width + 31;
+const dist = points.map(() => Infinity);
+const prev = points.map(() => -1);
+const open = new Set(points.map((_, i) => i));
+dist[start] = 0;
+while (open.size) {
+  let u = -1;
+  for (const i of open) if (u < 0 || dist[i] < dist[u]) u = i;
+  if (u === end) break;
+  open.delete(u);
+  const a = points[u];
+  for (const dx of [-1,0,1]) {
+    for (const dz of [-1,0,1]) {
+      const v = u + dz*width + dx;
+      if (!open.has(v) || a.x+dx < 0 || a.x+dx >= width) continue;
+      const cost = dist[u] + Math.hypot(dx*14,dz*14,points[v].height-a.height);
+      if (cost < dist[v]) {
+        dist[v] = cost;
+        prev[v] = u;
+      }
+    }
+  }
+}
+const route: string[] = [];
+for (let v = end; v !== -1; v = prev[v]) route.push(points[v].xy);
+
+const rows = Array.from({length:depth}, (_,z) => {
+  const row = points.slice(z*width,(z+1)*width);
+  const ridge = row.map(p => p.xy);
+  const back = points.slice((z-1)*width,z*width).reverse().map(p => p.xy);
+  const links = z ? row.map((p,i) => 'M'+points[(z-1)*width+i].xy+'L'+p.xy).join('') : '';
+  return {ridge:ridge.join(' '), strip:[...ridge,...back].join(' '), links};
+});
+---
+<a class="terrain" href="/templates/dijkstra/" aria-label="查看 Dijkstra 最短路代码模板">
+  <svg viewBox="0 0 720 216" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+    <g stroke="var(--mesh)" stroke-width="1" fill="var(--terrain)">
+      {rows.map(({ridge,strip,links},z) => (
+        <g>
+          {z > 0 && <polygon stroke="none" points={strip} />}
+          <path d={links} fill="none"/>
+          <polyline points={ridge} fill="none"/>
+        </g>
+      ))}
+    </g>
+    <polyline points={route.join(' ')} stroke="currentColor" stroke-width="3.5" fill="none"/>
+    {[points[start], points[end]].map(point => (
+      <circle cx={point.xy.split(',')[0]} cy={point.xy.split(',')[1]} r="6.5" fill="var(--field)" stroke="currentColor" stroke-width="3.5" />
+    ))}
+  </svg>
+  <span>Dijkstra 最短路 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+</a>
+
+<style>
+  .terrain {
+    color:var(--route,var(--accent));
+    position:relative;
+    width:57%;
+    padding:12px 0 8px;
+  }
+  .terrain > svg {width:100%;height:auto;stroke:none;stroke-linejoin:round}
+  .terrain span {
+    position:absolute;top:14%;left:4%;
+    font-size:13px;display:flex;gap:6px;align-items:center;
+  }
+  .terrain span svg {width:14px;height:14px}
+  .terrain:hover span {text-decoration:underline;text-underline-offset:4px}
+  .terrain:hover > svg > polyline,.terrain:focus-visible > svg > polyline {stroke-width:5}
+  @media (min-width:631px) and (max-width:1050px) {
+    .terrain span {top:4%;left:0}
+  }
+  @media (max-width:630px) {
+    .terrain {display:block;width:100%;padding:6px 0}
+    .terrain span {font-size:12px;top:9%;left:0}
+  }
+</style>

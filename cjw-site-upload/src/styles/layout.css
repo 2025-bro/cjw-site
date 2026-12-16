@@ -12,7 +12,9 @@ html[data-font='xl'] {
 }
 html[data-theme='snow'] {
   color-scheme: light;
-  --bg: #ffffff; --text: #1b2928; --text-2: #586766; --text-3: #58636e;
+  --bg: #f1f5f3; --text: #182f31; --text-2: #486360; --text-3: #526a69;
+  --rail: #dfece8; --sky: #e0efed; --field: #f8fcfa;
+  --terrain: #c0ddd6; --mesh: #639d94; --route: #075f56;
   --scrim-rgb: 250 252 255; --code-bg: rgba(241, 243, 249, 0.72);
 }
 html[data-theme='paper'] {
@@ -67,7 +69,9 @@ html[data-theme='slate'] {
 }
 html[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0e1219; --text: #e8edf6; --text-2: #98a3b8; --text-3: #6b7689;
+  --bg: #1c2b34; --text: #e3eeeb; --text-2: #afc5c9; --text-3: #a1babe;
+  --rail: #15262e; --sky: #203d46; --field: #192f38;
+  --terrain: #285159; --mesh: #59908d; --route: #94efd4;
   --scrim-rgb: 6 9 15; --code-bg: rgba(12, 16, 24, 0.85);
 }
 html[data-theme='midnight'] {
@@ -87,7 +91,7 @@ html[data-theme='night'] {
 }
 html[data-theme='black'] {
   color-scheme: dark;
-  --bg: #000000; --text: #eaeaee; --text-2: #9b9ba6; --text-3: #6d6d78;
+  --bg: #20242b; --text: #eaeaee; --text-2: #b5bcc8; --text-3: #a7b0bb;
   --scrim-rgb: 0 0 0; --code-bg: rgba(14, 14, 17, 0.92);
 }
 html[data-accent='blue'] { --accent-base: #23609a; }
